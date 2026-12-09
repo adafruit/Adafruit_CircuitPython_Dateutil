@@ -1,0 +1,104 @@
+{
+ "differ": {
+  "Africa/Casablanca": [
+   2024,
+   2025,
+   2026
+  ],
+  "Africa/El_Aaiun": [
+   2024,
+   2025,
+   2026
+  ],
+  "America/Asuncion": [
+   2024
+  ],
+  "America/Coyhaique": [
+   2024
+  ],
+  "America/Edmonton": [
+   2024,
+   2025,
+   2026
+  ],
+  "America/Havana": [
+   2026,
+   2027
+  ],
+  "America/Inuvik": [
+   2024,
+   2025,
+   2026
+  ],
+  "America/Rainy_River": [
+   2024,
+   2025,
+   2026
+  ],
+  "America/Scoresbysund": [
+   2024
+  ],
+  "America/Vancouver": [
+   2024,
+   2025,
+   2026
+  ],
+  "America/Winnipeg": [
+   2024,
+   2025,
+   2026
+  ],
+  "America/Yellowknife": [
+   2024,
+   2025,
+   2026
+  ],
+  "Asia/Almaty": [
+   2024
+  ],
+  "Asia/Gaza": [
+   2024,
+   2025,
+   2036,
+   2037,
+   2038,
+   2039,
+   2040
+  ],
+  "Asia/Hebron": [
+   2024,
+   2025,
+   2036,
+   2037,
+   2038,
+   2039,
+   2040
+  ],
+  "Asia/Qostanay": [
+   2024
+  ],
+  "Canada/Central": [
+   2024,
+   2025,
+   2026
+  ],
+  "Canada/Mountain": [
+   2024,
+   2025,
+   2026
+  ],
+  "Canada/Pacific": [
+   2024,
+   2025,
+   2026
+  ],
+  "Cuba": [
+   2026,
+   2027
+  ]
+ },
+ "years": [
+  2024,
+  2040
+ ]
+}
