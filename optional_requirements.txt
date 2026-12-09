@@ -1,3 +1,6 @@
 # SPDX-FileCopyrightText: 2022 Alec Delaney, for Adafruit Industries
 #
 # SPDX-License-Identifier: Unlicense
+
+# Reference implementation the tests compare against (test-only; not needed on a board)
+python-dateutil==3.0.0
