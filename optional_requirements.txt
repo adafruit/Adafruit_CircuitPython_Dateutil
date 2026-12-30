@@ -3,4 +3,4 @@
 # SPDX-License-Identifier: Unlicense
 
 # Reference implementation the tests compare against (test-only; not needed on a board)
-python-dateutil==3.0.0
+python-dateutil==4.0.0

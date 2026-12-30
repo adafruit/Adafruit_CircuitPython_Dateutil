@@ -42,10 +42,10 @@ def _ascii(str_in):
     return str_in
 
 
-def _int(s):
-    """``int(s)`` for a non-empty run of ASCII digits; ValueError otherwise."""
-    if not s:
-        raise ValueError("invalid literal for int(): ''")
+def _int(s, n):
+    """``int(s)`` for exactly ``n`` ASCII digits; ValueError otherwise."""
+    if len(s) != n:
+        raise ValueError(f"Expected {n} digits, got {s!r}")
     for c in s:
         if not "0" <= c <= "9":
             raise ValueError(f"invalid literal for int(): {s!r}")
@@ -208,7 +208,7 @@ class isoparser:
             raise ValueError("ISO string too short")
 
         # Year
-        components[0] = _int(dt_str[0:4])
+        components[0] = _int(dt_str[0:4], 4)
         pos = 4
         if pos >= len_str:
             return components, pos
@@ -221,7 +221,7 @@ class isoparser:
         if len_str - pos < 2:
             raise ValueError("Invalid common month")
 
-        components[1] = _int(dt_str[pos : pos + 2])
+        components[1] = _int(dt_str[pos : pos + 2], 2)
         pos += 2
 
         if pos >= len_str:
@@ -237,7 +237,7 @@ class isoparser:
         # Day
         if len_str - pos < 2:
             raise ValueError("Invalid common day")
-        components[2] = _int(dt_str[pos : pos + 2])
+        components[2] = _int(dt_str[pos : pos + 2], 2)
         return components, pos + 2
 
     def _parse_isodate_uncommon(self, dt_str):
@@ -245,7 +245,7 @@ class isoparser:
             raise ValueError("ISO string too short")
 
         # All ISO formats start with the year
-        year = _int(dt_str[0:4])
+        year = _int(dt_str[0:4], 4)
 
         has_sep = dt_str[4:5] == self._DATE_SEP
 
@@ -253,7 +253,7 @@ class isoparser:
         if dt_str[pos : pos + 1] == "W":
             # YYYY-?Www-?D?
             pos += 1
-            weekno = _int(dt_str[pos : pos + 2])
+            weekno = _int(dt_str[pos : pos + 2], 2)
             pos += 2
 
             dayno = 1
@@ -263,7 +263,7 @@ class isoparser:
 
                 pos += has_sep
 
-                dayno = _int(dt_str[pos : pos + 1])
+                dayno = _int(dt_str[pos : pos + 1], 1)
                 pos += 1
 
             base_date = self._calculate_weekdate(year, weekno, dayno)
@@ -272,7 +272,7 @@ class isoparser:
             if len(dt_str) - pos < 3:
                 raise ValueError("Invalid ordinal day")
 
-            ordinal_day = _int(dt_str[pos : pos + 3])
+            ordinal_day = _int(dt_str[pos : pos + 3], 3)
             pos += 3
 
             leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
@@ -350,7 +350,7 @@ class isoparser:
 
             if comp < 3:
                 # Hour, minute, second
-                components[comp] = _int(timestr[pos : pos + 2])
+                components[comp] = _int(timestr[pos : pos + 2], 2)
                 pos += 2
 
             if comp == 3:
@@ -392,11 +392,11 @@ class isoparser:
         else:
             raise ValueError("Time zone offset requires sign")
 
-        hours = _int(tzstr[1:3])
+        hours = _int(tzstr[1:3], 2)
         if len(tzstr) == 3:
             minutes = 0
         else:
-            minutes = _int(tzstr[(4 if tzstr[3:4] == self._TIME_SEP else 3) :])
+            minutes = _int(tzstr[(4 if tzstr[3:4] == self._TIME_SEP else 3) :], 2)
 
         if zero_as_utc and hours == 0 and minutes == 0:
             return tz.UTC

@@ -300,6 +300,15 @@ def test_bad_yearday(yday):
         REF(yearday=yday)
 
 
+@pytest.mark.parametrize(
+    ("year", "yday", "md"),
+    [(2028, 366, (12, 31)), (2028, 365, (12, 30)), (2027, 366, (12, 31)), (2027, 365, (12, 31))],
+)
+def test_yearday_end_of_year(backend, year, yday, md):
+    got = backend.date(year, 1, 1) + R(yearday=yday)
+    assert (got.month, got.day) == md
+
+
 def test_weekday_exports():
     assert [repr(w) for w in rd_mod.weekdays] == [repr(w) for w in ref_mod.weekdays]
     assert (rd_mod.MO, rd_mod.SU) == (rd_mod.weekdays[0], rd_mod.weekdays[6])

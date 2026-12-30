@@ -289,7 +289,8 @@ class relativedelta:
                 yday = nlyearday
             elif yearday:
                 yday = yearday
-                if yearday > 59:
+                # Day 366 is December 32, clamped to December 31: no leap day to skip
+                if 59 < yearday < 366:
                     self.leapdays = -1
             if yday:
                 if yday > 366:
